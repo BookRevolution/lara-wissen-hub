@@ -20,7 +20,8 @@ concurrency:
 env:
   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
   VERCEL_SCOPE: ${{ vars.VERCEL_SCOPE || 'roland2' }}
-  HUB_PROJECT: ${{ vars.HUB_PROJECT || 'lara-wissen' }}
+  HUB_PROJECT: ${{ vars.HUB_PROJECT || 'hub' }}
+  HUB_ALIAS: ${{ vars.HUB_ALIAS || 'lara-wissen.vercel.app' }}
 
 jobs:
   deploy:
@@ -58,7 +59,9 @@ jobs:
             cd "pipeline/guides/$s/dist"
             vercel project add "lara-$s" --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE" || true
             vercel link --yes --project "lara-$s" --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE"
-            vercel deploy --prod --yes --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE"
+            URL=$(vercel deploy --prod --yes --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE")
+            echo "Deployment: $URL"
+            vercel alias set "$URL" "lara-$s.vercel.app" --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE"
             echo "### ✅ https://lara-$s.vercel.app" >> "$GITHUB_STEP_SUMMARY"
             cd "$GITHUB_WORKSPACE"
           done
@@ -76,5 +79,7 @@ jobs:
         if: steps.slugs.outputs.list != ''
         run: |
           vercel link --yes --project "$HUB_PROJECT" --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE"
-          vercel deploy --prod --yes --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE"
-          echo "### ✅ Hub aktualisiert: https://lara-wissen.vercel.app" >> "$GITHUB_STEP_SUMMARY"
+          URL=$(vercel deploy --prod --yes --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE")
+          echo "Deployment: $URL"
+          vercel alias set "$URL" "$HUB_ALIAS" --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE"
+          echo "### ✅ Hub aktualisiert: https://$HUB_ALIAS" >> "$GITHUB_STEP_SUMMARY"
