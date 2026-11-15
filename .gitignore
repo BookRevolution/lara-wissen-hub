@@ -1,1 +1,3 @@
 .vercel
+pipeline/guides/*/dist
+__pycache__

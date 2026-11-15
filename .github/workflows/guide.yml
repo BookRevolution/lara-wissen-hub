@@ -1,0 +1,80 @@
+name: Guide bauen und veröffentlichen
+
+on:
+  push:
+    branches: [main]
+    paths: ["pipeline/guides/**", "pipeline/_template/**", "pipeline/build.py"]
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Guide-Kürzel, mit Leerzeichen getrennt (z. B. schlaf)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guide-deploy
+  cancel-in-progress: false
+
+env:
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  VERCEL_SCOPE: ${{ vars.VERCEL_SCOPE || 'roland2' }}
+  HUB_PROJECT: ${{ vars.HUB_PROJECT || 'lara-wissen' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Geänderte Guides finden
+        id: slugs
+        run: |
+          if [ -n "${{ github.event.inputs.slugs }}" ]; then
+            S="${{ github.event.inputs.slugs }}"
+          else
+            S=$(git diff --name-only HEAD~1 HEAD -- pipeline/guides | cut -d/ -f3 | sort -u | tr '\n' ' ')
+          fi
+          echo "Guides: $S"
+          echo "list=$S" >> "$GITHUB_OUTPUT"
+
+      - name: Werkzeuge installieren
+        if: steps.slugs.outputs.list != ''
+        run: |
+          pip install pillow
+          npm i -g vercel@latest
+
+      - name: Guides bauen (Seite, Bilder, Hub-Karte)
+        if: steps.slugs.outputs.list != ''
+        run: python3 pipeline/build.py ${{ steps.slugs.outputs.list }} --hub .
+
+      - name: Guides auf Vercel veröffentlichen
+        if: steps.slugs.outputs.list != ''
+        run: |
+          for s in ${{ steps.slugs.outputs.list }}; do
+            cd "pipeline/guides/$s/dist"
+            vercel project add "lara-$s" --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE" || true
+            vercel link --yes --project "lara-$s" --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE"
+            vercel deploy --prod --yes --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE"
+            echo "### ✅ https://lara-$s.vercel.app" >> "$GITHUB_STEP_SUMMARY"
+            cd "$GITHUB_WORKSPACE"
+          done
+
+      - name: Hub-Änderungen und Bilder ins Repo zurückschreiben
+        if: steps.slugs.outputs.list != ''
+        run: |
+          git config user.name "guide-bot"
+          git config user.email "guide-bot@users.noreply.github.com"
+          git add -A index.html thumb-*.webp pipeline/guides
+          git diff --cached --quiet || git commit -m "Hub: ${{ steps.slugs.outputs.list }} [skip ci]"
+          git push
+
+      - name: Hub auf Vercel veröffentlichen
+        if: steps.slugs.outputs.list != ''
+        run: |
+          vercel link --yes --project "$HUB_PROJECT" --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE"
+          vercel deploy --prod --yes --token "$VERCEL_TOKEN" --scope "$VERCEL_SCOPE"
+          echo "### ✅ Hub aktualisiert: https://lara-wissen.vercel.app" >> "$GITHUB_STEP_SUMMARY"
