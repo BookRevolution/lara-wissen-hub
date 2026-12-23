@@ -129,6 +129,12 @@ def build(slug, hub_dir):
         cover(hero, 1600, 893).save(dist / "hero.webp", "WEBP", quality=82)
         make_og(hero, g, dist / "og.jpg")
         cover(hero, 640, 360).save(hub_dir / f"thumb-{slug}.webp", "WEBP", quality=80)
+    for name in g.get("images", {}):
+        extra = sorted(glob.glob(str(src / f"{name}-src.*")))
+        if extra:
+            im = Image.open(extra[0]).convert("RGB")
+            im.thumbnail((900, 900), Image.LANCZOS)
+            im.save(dist / f"{name}.webp", "WEBP", quality=85)
     sec_src = sorted(glob.glob(str(src / "sec-src.*")))
     if sec_src:
         cover(Image.open(sec_src[0]).convert("RGB"), 1600, 686).save(dist / "sec.webp", "WEBP", quality=80)
@@ -140,7 +146,11 @@ def build(slug, hub_dir):
 def fetch_images(src, g):
     """Lädt hero_url / sec_url aus guide.json, falls noch keine lokale Datei da ist."""
     import urllib.request
-    for key, name in (("hero_url", "hero-src"), ("sec_url", "sec-src")):
+    pairs = [("hero_url", "hero-src"), ("sec_url", "sec-src")]
+    for n, url in g.get("images", {}).items():
+        g[f"_img_{n}"] = url
+        pairs.append((f"_img_{n}", f"{n}-src"))
+    for key, name in pairs:
         if g.get(key) and not glob.glob(str(src / f"{name}.*")):
             try:
                 urllib.request.urlretrieve(g[key], src / f"{name}.png")

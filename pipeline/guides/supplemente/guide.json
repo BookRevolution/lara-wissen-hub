@@ -4,13 +4,43 @@
   "title": "Vier Supplemente, vier Beweislagen",
   "subtitle": "Kreatin, Glycin, Omega-3 und Vitamin D3: was sie können und wie du sie nimmst.",
   "description": "Der Supplement-Guide von Dr. Lara Vadlau: Kreatin, Glycin, Omega-3 und Vitamin D3 mit Dosis, Wirkung, Studienlage und Sicherheitshinweisen. Ehrlich eingeordnet.",
-  "og_title": ["Vier Supplemente,", "vier Beweislagen."],
-  "og_sub": ["Kreatin, Glycin, Omega-3, Vitamin D3.", "Dosis, Wirkung, Studienlage."],
-  "nav": [["#kreatin", "Kreatin"], ["#glycin", "Glycin"], ["#omega3", "Omega-3"], ["#vitamind", "Vitamin D3"]],
+  "og_title": [
+    "Vier Supplemente,",
+    "vier Beweislagen."
+  ],
+  "og_sub": [
+    "Kreatin, Glycin, Omega-3, Vitamin D3.",
+    "Dosis, Wirkung, Studienlage."
+  ],
+  "nav": [
+    [
+      "#kreatin",
+      "Kreatin"
+    ],
+    [
+      "#glycin",
+      "Glycin"
+    ],
+    [
+      "#omega3",
+      "Omega-3"
+    ],
+    [
+      "#vitamind",
+      "Vitamin D3"
+    ]
+  ],
   "cta_title": "Supplemente ohne Hype,<br>ehrlich eingeordnet.",
   "cta_text": "Ich baue jede Woche Reels und Vertiefungen wie diese: die Studienlage hinter dem Alltag, ehrlich eingeordnet. Keine Wundermittel, keine Panikmache, nur das, was die Evidenz hergibt.",
   "disclaimer": "<b>Wichtiger Hinweis.</b> Dieser Guide dient der allgemeinen Information und ersetzt keine individuelle ärztliche Beratung. Nahrungsergänzungsmittel ersetzen keine ausgewogene Ernährung. Bei Medikamenten, Vorerkrankungen, Schwangerschaft oder Stillzeit Auswahl und Dosierung vorher ärztlich abklären.",
-  "more": ["kreatin", "omega3", "schlaf", "supplements", "muskelaufbau", "blutwerte"],
+  "more": [
+    "kreatin",
+    "omega3",
+    "schlaf",
+    "supplements",
+    "muskelaufbau",
+    "blutwerte"
+  ],
   "hub": {
     "kw": "Supplemente",
     "h2": "Vier Supplemente, vier Beweislagen",
@@ -18,5 +48,8 @@
     "name": "Kreatin, Glycin, Omega-3 und Vitamin D3"
   },
   "hero_url": "https://d8j0ntlcm91z4.cloudfront.net/user_38W4H2WRfBNj0pNOHbkl33nsogV/hf_20261214_032251_7c2893b3-38c4-4e5b-86a7-bdb72b423eff.png",
-  "sec_url": "https://d8j0ntlcm91z4.cloudfront.net/user_38W4H2WRfBNj0pNOHbkl33nsogV/hf_20261214_032253_2f45a995-dbdc-4c87-b3e1-a1e98eef64ba.png"
+  "sec_url": "https://d8j0ntlcm91z4.cloudfront.net/user_38W4H2WRfBNj0pNOHbkl33nsogV/hf_20261214_032253_2f45a995-dbdc-4c87-b3e1-a1e98eef64ba.png",
+  "images": {
+    "produkt": "https://dr-lv.com/cdn/shop/files/DrLV-Kreatin-Glycin-400g-Hauptbild.png?width=900"
+  }
 }

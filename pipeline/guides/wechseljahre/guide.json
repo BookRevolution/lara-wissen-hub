@@ -4,13 +4,43 @@
   "title": "Kreatin in den Wechseljahren",
   "subtitle": "Bleib stark, statt still und leise Kraft zu verlieren.",
   "description": "Der Guide von Dr. Lara Vadlau: Kreatin und Krafttraining rund um die Menopause, Glukosespitzen abflachen, Glycin für den Schlaf, pflanzliche Hilfe bei Hitzewallungen und wann ärztliche Hilfe nötig ist.",
-  "og_title": ["Kreatin in den", "Wechseljahren."],
-  "og_sub": ["Bleib stark, statt still und leise", "Kraft zu verlieren."],
-  "nav": [["#kreatin", "Kreatin"], ["#glukose", "Blutzucker"], ["#pflanzlich", "Pflanzlich"], ["#hilfe", "Wann zum Arzt"]],
+  "og_title": [
+    "Kreatin in den",
+    "Wechseljahren."
+  ],
+  "og_sub": [
+    "Bleib stark, statt still und leise",
+    "Kraft zu verlieren."
+  ],
+  "nav": [
+    [
+      "#kreatin",
+      "Kreatin"
+    ],
+    [
+      "#glukose",
+      "Blutzucker"
+    ],
+    [
+      "#pflanzlich",
+      "Pflanzlich"
+    ],
+    [
+      "#hilfe",
+      "Wann zum Arzt"
+    ]
+  ],
   "cta_title": "Stark durch die Wechseljahre,<br>ehrlich eingeordnet.",
   "cta_text": "Ich baue jede Woche Reels und Vertiefungen wie diese: die Studienlage hinter dem Alltag, ehrlich eingeordnet. Keine Wundermittel, keine Panikmache, nur das, was die Evidenz hergibt.",
   "disclaimer": "<b>Wichtiger Hinweis.</b> Allgemeine Information, ersetzt keine ärztliche Beratung. Stand: Dezember 2026.",
-  "more": ["kreatin", "supplemente", "zyklus", "muskelaufbau", "schlaf", "zucker"],
+  "more": [
+    "kreatin",
+    "supplemente",
+    "zyklus",
+    "muskelaufbau",
+    "schlaf",
+    "zucker"
+  ],
   "hub": {
     "kw": "Wechseljahre",
     "h2": "Kreatin in den Wechseljahren",
@@ -18,5 +48,8 @@
     "name": "Kreatin in den Wechseljahren"
   },
   "hero_url": "https://d8j0ntlcm91z4.cloudfront.net/user_38W4H2WRfBNj0pNOHbkl33nsogV/hf_20261223_075831_145191c1-a2d8-4c80-a1ec-44fc7568e562.94cd9f49c70f5fe155da209cd9da2b904cde8dffed36633cf81c5556a8b8c765.png",
-  "sec_url": "https://d8j0ntlcm91z4.cloudfront.net/user_38W4H2WRfBNj0pNOHbkl33nsogV/hf_20261223_075833_9597ca01-a740-4ff0-af0a-98c5e5ba54c1.22f34e6a9bbd2e9bcdc43329028902a121149b5760879bd048c49304f0e414d4.png"
+  "sec_url": "https://d8j0ntlcm91z4.cloudfront.net/user_38W4H2WRfBNj0pNOHbkl33nsogV/hf_20261223_075833_9597ca01-a740-4ff0-af0a-98c5e5ba54c1.22f34e6a9bbd2e9bcdc43329028902a121149b5760879bd048c49304f0e414d4.png",
+  "images": {
+    "produkt": "https://dr-lv.com/cdn/shop/files/DrLV-Kreatin-Glycin-400g-Hauptbild.png?width=900"
+  }
 }
