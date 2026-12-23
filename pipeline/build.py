@@ -83,7 +83,7 @@ def make_og(hero, g, out):
 def card_index(hub_html):
     """slug -> (Stichwort, Kurzbeschreibung) aus den Hub-Karten."""
     out = {}
-    for m in re.finditer(r'href="https://lara-([a-z0-9-]+)\.vercel\.app">.*?<span class="kw">(.*?)</span><h2>(.*?)</h2>', hub_html, re.S):
+    for m in re.finditer(r'href="https://lara-([a-z0-9-]+)\.vercel\.app">(?:(?!</a>).)*?<span class="kw">(.*?)</span><h2>(.*?)</h2>', hub_html, re.S):
         out[m.group(1)] = (m.group(2), m.group(3))
     return out
 
