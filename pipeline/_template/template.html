@@ -429,6 +429,19 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 .shop .cta{display:inline-block;margin-top:24px;background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#1a1206;font-weight:700;font-size:17px;padding:18px 36px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px rgba(212,175,55,.3)}
 .shop .cta:hover{filter:brightness(1.06)}
 @media(max-width:760px){.shop{grid-template-columns:1fr;padding:20px;gap:20px}.shop .cta{display:block;text-align:center}}
+/* Tabellen am Handy als Karten */
+@media(max-width:640px){
+.tbl-wrap{overflow:visible;border:none}
+.tbl{min-width:0}
+.tbl thead{display:none}
+.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+.tbl tr{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.tbl td{padding:3px 0;border:none;white-space:normal!important}
+.tbl td.w{font-size:16.5px;margin-bottom:4px}
+.tbl tr.warn-row{background:rgba(217,122,114,.07);border-color:rgba(217,122,114,.35)}
+.tbl tr.warn-row td{background:none}
+.tbl td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:8px}
+}
 </style>
 </head>
 <body>

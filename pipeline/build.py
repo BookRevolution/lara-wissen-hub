@@ -80,6 +80,27 @@ def make_og(hero, g, out):
     img.save(out, "JPEG", quality=86, optimize=True)
 
 
+def label_tables(page):
+    """Setzt data-label aus den Spaltenköpfen auf jede Zelle, damit Tabellen am Handy als Karten lesbar sind."""
+    def one(m):
+        tbl = m.group(0)
+        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", tbl, re.S)]
+        if not heads:
+            return tbl
+        def row(r):
+            i = [0]
+            def cell(c):
+                lab = heads[i[0]] if i[0] < len(heads) else ""
+                i[0] += 1
+                attrs = c.group(1) or ""
+                if "data-label" in attrs or not lab:
+                    return c.group(0)
+                return f'<td{attrs} data-label="{html.escape(lab, quote=True)}">'
+            return re.sub(r"<td([^>]*)>", cell, r.group(0))
+        return re.sub(r"<tr[^>]*>.*?</tr>", row, tbl, flags=re.S)
+    return re.sub(r'<table class="tbl">.*?</table>', one, page, flags=re.S)
+
+
 def card_index(hub_html):
     """slug -> (Stichwort, Kurzbeschreibung) aus den Hub-Karten."""
     out = {}
@@ -116,6 +137,7 @@ def build(slug, hub_dir):
         "CONTENT": (src / "content.html").read_text().strip(),
     }.items():
         page = page.replace("{{" + k + "}}", v)
+    page = label_tables(page)
     left = re.findall(r"\{\{[A-Z_]+\}\}", page)
     assert not left, f"offene Platzhalter: {left}"
     (dist / "index.html").write_text(page)
