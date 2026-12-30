@@ -1,0 +1,118 @@
+<!-- HERO -->
+<section class="hero" style="border-top:none">
+  <div class="container">
+    <div class="eyebrow reveal">Frauengesundheit · Checkliste</div>
+    <h1 class="reveal">Wirkt mein Medikament bei Frauen <em>anders</em>?</h1>
+    <p class="sub reveal">Diese Fragen nimmst du zum nächsten Arztgespräch mit.</p>
+    <p class="lede reveal">Viele Medikamente wurden lange vor allem an Männern getestet. Mit dieser Checkliste bist du gut vorbereitet: <b>abhaken, als PDF speichern oder ausdrucken</b> und ins Gespräch mitnehmen.</p>
+    <div class="byline reveal">
+      <div class="avatar"><img src="lara-avatar.jpg" alt="Dr. Lara Vadlau"></div>
+      <div>Von <b>Dr. Lara Vadlau</b> · Longevity Medicine</div>
+    </div>
+    <div class="tools reveal">
+      <button class="tool-btn" onclick="window.print()">Als PDF speichern</button>
+      <button class="tool-btn" id="shareBtn">Link teilen</button>
+    </div>
+    <div class="hero-visual reveal"><img src="hero.webp" alt="Notizbuch mit Stift, Tablettenpackungen und ein Glas Wasser auf einem Holztisch" loading="eager"></div>
+  </div>
+</section>
+
+<!-- CHECKLISTE -->
+<section id="checkliste">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Die Checkliste</div>
+      <h2>Fünf Schritte zum Arztgespräch.</h2>
+    </div>
+    <div class="al red reveal" style="margin-bottom:28px">
+      <span class="l">Wichtig</span>
+      <p><b>Ändere nie selbst die Dosis und setze nichts ohne Rücksprache ab.</b></p>
+    </div>
+
+    <h3 class="reveal" style="font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:#fff;margin:0 0 12px">1 · Vorher notieren</h3>
+    <div class="chk reveal">
+      <label><input type="checkbox"><span>Alle Medikamente mit Dosis, auch <b>Pille, Hormone, Supplemente und Pflanzliches</b></span></label>
+      <label><input type="checkbox"><span>Gewicht, Alter, Nieren- oder Leberprobleme</span></label>
+      <label><input type="checkbox"><span>Beschwerden seit Beginn der Einnahme, <b>mit Datum</b></span></label>
+      <label><input type="checkbox"><span>Zyklus, Kinderwunsch, Schwangerschaft, Stillzeit oder Wechseljahre</span></label>
+    </div>
+
+    <h3 class="reveal" style="font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:#fff;margin:30px 0 12px">2 · Dosis</h3>
+    <div class="chk reveal">
+      <label><input type="checkbox"><span>Gibt es bei diesem Medikament <b>Unterschiede zwischen Frauen und Männern?</b></span></label>
+      <label><input type="checkbox"><span>Passt die Dosis zu meinem <b>Gewicht, meinem Alter und meinen Nierenwerten?</b></span></label>
+      <label><input type="checkbox"><span>Kann ich <b>niedriger starten</b> und bei Bedarf steigern?</span></label>
+    </div>
+
+    <h3 class="reveal" style="font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:#fff;margin:30px 0 12px">3 · Nebenwirkungen</h3>
+    <div class="chk reveal">
+      <label><input type="checkbox"><span>Welche treten <b>bei Frauen häufiger</b> auf?</span></label>
+      <label><input type="checkbox"><span>Bei welchen <b>Warnzeichen</b> soll ich mich sofort melden?</span></label>
+      <label><input type="checkbox"><span>Kann es die <b>QT-Zeit im EKG</b> verlängern, und brauche ich eine Kontrolle?</span></label>
+    </div>
+
+    <h3 class="reveal" style="font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:#fff;margin:30px 0 12px">4 · Hormone</h3>
+    <div class="chk reveal">
+      <label><input type="checkbox"><span>Verträgt es sich mit <b>Pille oder Hormontherapie</b>, und verhüte ich noch sicher?</span></label>
+      <label><input type="checkbox"><span>Können <b>Zyklus oder Wechseljahre</b> die Wirkung verändern?</span></label>
+      <label><input type="checkbox"><span>Was gilt bei <b>Kinderwunsch, Schwangerschaft oder Stillzeit?</b></span></label>
+    </div>
+
+    <h3 class="reveal" style="font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:#fff;margin:30px 0 12px">5 · Studien und Kontrolle</h3>
+    <div class="chk reveal">
+      <label><input type="checkbox"><span>Wurde es auch an <b>Frauen in meinem Alter</b> getestet?</span></label>
+      <label><input type="checkbox"><span>Wann prüfen wir, <b>ob es wirkt</b> und ob die Dosis noch stimmt?</span></label>
+      <div class="cnt" id="chkCount">0 von 15 abgehakt</div>
+    </div>
+
+    <div class="callout reveal">
+      <div class="l">Tipp</div>
+      <p>Speichere die Liste als PDF oder druck sie aus und <b>nimm sie zum Termin mit.</b> So vergisst du im Gespräch nichts.</p>
+      <button class="tool-btn" style="margin-top:14px" onclick="window.print()">Als PDF speichern oder drucken</button>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION IMAGE -->
+<section style="padding:0 0 8px;border-top:none">
+  <div class="container">
+    <div class="band reveal"><img src="sec.webp" alt="Ruhiger Arztschreibtisch mit Stethoskop im Abendlicht" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- WARUM -->
+<section id="warum">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Warum du das fragen darfst</div>
+      <h2>Frauen reagieren anders auf Medikamente.</h2>
+    </div>
+    <div class="item reveal"><div class="num">01</div><div class="body"><h3>Nebenwirkungen</h3><p>Sie treffen Frauen <b>fast doppelt so oft wie Männer.</b> [1]</p></div></div>
+    <div class="item reveal"><div class="num">02</div><div class="body"><h3>Schlafmittel Zolpidem</h3><p>Die US-Behörde FDA ließ die empfohlene Dosis für Frauen 2013 <b>von 10 auf 5 mg senken.</b> [2]</p></div></div>
+    <div class="item reveal"><div class="num">03</div><div class="body"><h3>Herzschwäche</h3><p>Bei ACE-Hemmern, Sartanen und Betablockern gibt es Hinweise, dass Frauen <b>schon mit der halben Zieldosis den vollen Nutzen</b> haben. Bewiesen ist das noch nicht. [3]</p></div></div>
+    <div class="item reveal"><div class="num">04</div><div class="body"><h3>Herzrhythmus</h3><p>Medikamente, die die QT-Zeit verlängern, lösen bei Frauen <b>leichter gefährliche Rhythmusstörungen</b> aus. [4]</p></div></div>
+
+    <div class="book reveal">
+      <div class="l">Mehr dazu</div>
+      <p>Wie du länger gesund bleibst, liest du in meinem Buch <a href="https://hi.switchy.io/10PTn" target="_blank" rel="noopener" style="color:var(--gold-soft);text-decoration:underline"><b>Die Alterslüge</b></a>.</p>
+      <a href="https://hi.switchy.io/10PTn" target="_blank" rel="noopener" style="display:inline-block;margin-top:16px;background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#1a1206;font-weight:600;font-size:14.5px;padding:12px 26px;border-radius:999px;text-decoration:none;box-shadow:0 8px 22px rgba(212,175,55,.22)">Jetzt lesen &rarr;</a>
+    </div>
+
+    <p class="srcs reveal">Quellen: [1] Zucker I, Prendergast BJ. Sex differences in pharmacokinetics predict adverse drug reactions in women. Biol Sex Differ 2020 · [2] FDA Drug Safety Communication, 2013 (Zolpidem) · [3] Santema BT et al. Lancet 2019 (Beobachtungsdaten, nachträgliche Auswertung) · [4] Übersichtsarbeit PMC9647968</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('#checkliste .chk input[type=checkbox]'));
+  var out=document.getElementById('chkCount'), KEY='lara-arztgespraech-chk';
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||'[]');boxes.forEach(function(b,i){b.checked=!!saved[i];});}catch(e){}
+  function upd(){
+    var n=boxes.filter(function(b){return b.checked;}).length;
+    out.textContent=n+' von '+boxes.length+' abgehakt';
+    try{localStorage.setItem(KEY,JSON.stringify(boxes.map(function(b){return b.checked;})));}catch(e){}
+  }
+  boxes.forEach(function(b){b.addEventListener('change',upd);});
+  upd();
+})();
+</script>

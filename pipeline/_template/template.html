@@ -442,6 +442,15 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 .tbl tr.warn-row td{background:none}
 .tbl td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:8px}
 }
+/* Checklisten gut lesbar drucken */
+@media print{
+.chk label,.chk label span,.chk .it{color:#111 !important}
+.chk label b{color:#000 !important}
+.chk input{border-color:#8a6d1f !important}
+.chk input:checked+span{color:#777 !important}
+.chk .cnt{display:none}
+.al p,.al li,.al b{color:#111 !important}
+}
 </style>
 </head>
 <body>
